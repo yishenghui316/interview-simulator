@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+body {
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle blinking caret used while feedback is streaming */
+.streaming-caret::after {
+  content: "▍";
+  display: inline-block;
+  margin-left: 2px;
+  color: #6366f1;
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+/* Markdown polish for FeedbackPanel */
+.prose-feedback h2 {
+  @apply text-base font-semibold text-slate-900 mt-5 mb-2;
+}
+.prose-feedback h2:first-child {
+  @apply mt-0;
+}
+.prose-feedback ul {
+  @apply list-disc pl-5 space-y-1 text-sm text-slate-700;
+}
+.prose-feedback p {
+  @apply text-sm text-slate-700 my-2;
+}
+.prose-feedback strong {
+  @apply text-slate-900;
+}
+.prose-feedback code {
+  @apply bg-slate-100 px-1 py-0.5 rounded text-[0.85em];
+}
